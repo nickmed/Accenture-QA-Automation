@@ -1,0 +1,4 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Inicio de sesión en SauceDemo","Inicio de sesión exitoso","SUCCESS","2026-06-08T23:19:29.1080788-05:00[America/Bogota]","0.0","6.25"
+"Inicio de sesión en SauceDemo","Intento de inicio de sesion con usuario bloqueado","SUCCESS","2026-06-08T23:19:38.3740997-05:00[America/Bogota]","0.0","2.41"
+"Inicio de sesión en SauceDemo","Agregar un producto al carrito de compras","SUCCESS","2026-06-08T23:19:42.3764669-05:00[America/Bogota]","0.0","2.07"

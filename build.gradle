@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '3.9.8'
+}
+
+defaultTasks 'clean', 'test', 'aggregate'
+
+group = 'com.accenture.qa'
+version = '1.0-SNAPSHOT'
+
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '4.1.20'
+}
+
+dependencies {
+
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+
+
+    implementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+
+
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.assertj:assertj-core:3.24.2"
+
+
+    implementation "org.slf4j:slf4j-simple:2.0.7"
+}
+
+test {
+    systemProperties System.getProperties()
+}
+
+gradle.startParameter.continueOnFailure = true
+test.finalizedBy(aggregate)
