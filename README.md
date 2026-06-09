@@ -1,47 +1,15 @@
-# Reto de Automatización - SauceDemo (Accenture)
+## Respuestas a las preguntas de la prueba
 
-Proyecto de automatización de pruebas web para la plataforma SauceDemo, desarrollado como parte del proceso de selección para QA Automation en Accenture.
+**a. ¿Cuáles fueron los principales desafíos que enfrentaste al implementar las funcionalidades?**
+El principal desafío técnico estuvo en la sincronización de elementos web y la compatibilidad del entorno. Al inicio tuve un problema de incompatibilidad con la versión de ChromeDriver, el cual solucioné actualizando las dependencias de Serenity y sincronizando Gradle. Otro reto interesante fue la automatización del carrito de compras: el badge (contador numérico) no existía en el DOM hasta que se agregaba un producto, lo que me generaba timeouts con las esperas (WaitUntil) estándar. Lo resolví ajustando los localizadores (Targets) a IDs específicos y manejando la interacción para asegurar que el DOM se actualizara antes de la aserción.
 
-## ️ Stack Tecnológico
-- **Lenguaje:** Java 21
-- **Gestor de dependencias:** Gradle
-- **Framework base:** Serenity BDD
-- **BDD:** Cucumber
-- **Patrón de diseño:** Screenplay
+**b. ¿Qué técnicas de pruebas se usaron y qué enfoque se le dio a la automatización?**
+Utilicé un enfoque BDD (Behavior-Driven Development) para asegurar que las pruebas estuvieran alineadas con el comportamiento esperado por el negocio, escribiendo primero los escenarios en Gherkin. Apliqué técnicas de diseño de pruebas como partición de equivalencia y análisis de valores límite para definir los flujos positivos (usuario estándar) y negativos (usuario bloqueado / locked_out_user). A nivel de arquitectura, el enfoque fue 100% Screenplay, separando las responsabilidades de UI, Tareas (Tasks) y Preguntas (Questions) para garantizar la escalabilidad y evitar código espagueti.
 
-##  Cómo ejecutar las pruebas
-Para correr la suite de pruebas desde la terminal y generar el reporte completo, ejecuta el siguiente comando en la raíz del proyecto:
+**c. ¿Cómo validaste la experiencia del usuario durante la ejecución de los flujos automatizados?**
+No me limité a validar que el código no fallara (status 200 o que los clics funcionaran), sino que enfoqué las aserciones (Questions) en lo que el usuario realmente ve y experimenta en la interfaz. Por ejemplo, en el escenario negativo, validé que el mensaje de error exacto ("Epic sadface: Sorry, this user has been locked out.") apareciera visiblemente en pantalla. En el login exitoso, validé el cambio del título a "Products", y en el carrito, validé que el indicador visual se actualizara a "1", garantizando que la UI responde correctamente a las interacciones.
 
-```bash
-gradle clean test aggregate
+**d. ¿Qué fue lo que más te llamó la atención o te pareció interesante al realizar esta prueba?**
+Lo que más disfruté fue la implementación pura del patrón Screenplay integrado con Serenity BDD. Acostumbrado a ver implementaciones tradicionales de Page Object Model (POM), me parece fascinante cómo Screenplay hace que el código se lea casi como lenguaje natural (ej. "El actor intenta HacerLogin", "El actor debe ver que el contador es 1"). Además, la capacidad de Serenity para generar "Living Documentation" (reportes vivos) me parece la característica más relevante, ya que traduce el esfuerzo técnico en reportes visuales que cualquier Product Owner o cliente puede entender fácilmente.
 
-
-Preguntas Teóricas y Arquitectura
-
-1. ¿Cuál es la diferencia entre TDD y BDD?
-TDD (Test-Driven Development) se enfoca en el desarrollo: el programador escribe la prueba unitaria antes de hacer el código, asegurando que a nivel técnico funcione.
-BDD (Behavior-Driven Development) va más allá y se enfoca en el comportamiento del negocio: usamos lenguaje natural (Gherkin/Cucumber) para que las pruebas sean entendibles por cualquier persona del equipo (QA, Devs, Product Owners), validando que el sistema haga lo que el usuario realmente necesita.
-
-2. ¿Qué es el patrón Screenplay y por qué usarlo?
-Es un patrón de diseño para automatización que evoluciona el clásico Page Object Model (POM). En lugar de centrarse en las “páginas”, se centra en los “Actores” y las acciones (Tasks) que pueden realizar, aplicando principios SOLID. Lo uso porque hace que el código sea mucho más reutilizable, escalable y fácil de leer, separando responsabilidades (UI, Tasks, Questions).
-
-3. ¿Qué es Serenity BDD?
-Es un framework open-source que facilita muchísimo la automatización de pruebas, integrándose nativamente con Cucumber y Screenplay. Su mayor ventaja y la razón por la que lo usamos es que genera “Living Documentation” (reportes vivos): unos informes HTML súper detallados y visuales de cada paso que dio el robot, ideales para mostrar evidencia al cliente.
-
-4. Estructura del Proyecto
-Organicé el proyecto siguiendo las buenas prácticas de Screenplay para garantizar escalabilidad y fácil mantenimiento:
-
-En src/main/java/com/accenture/qa/:
-
-ui: Contiene los Targets (localizadores exactos de los elementos web).
-
-tasks: Contiene las acciones de alto nivel que hace el actor (ej. HacerLogin, AgregarProducto).
-
-questions: Contiene las aserciones para validar el estado del sistema (ej. ValidarTitulo, ValidarError).
-
-En src/test/java/com/accenture/qa/:
-
-stepdefinitions: Conecta los pasos de Gherkin (.feature) con el código Java.
-
-runners: Las clases que ejecutan las pruebas de Cucumber.
 
